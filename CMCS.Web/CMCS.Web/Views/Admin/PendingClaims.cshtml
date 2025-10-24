@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Claims</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.3);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px #000;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .claim-list {
+            text-align: left;
+        }
+
+        .claim {
+            background: rgba(255,255,255,0.4);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pending Claims</h1>
+        <p>These claims are awaiting approval. You can track their status here.</p>
+        <div class="claim-list">
+            <div class="claim">
+                <strong>Claim #002:</strong> Equipment Purchase – <em>
+                    PendingApproval
+                </em>
+            </div>
+            <div class="claim">
+                <strong>Claim #004:</strong> Travel Expenses – <em>Pending Approval</em>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+@model IEnumerable<CMCS.Web.Models.Claim>
+
+@{
+    ViewData["Title"] = "Pending Claims";
+}
+
+<h2>Pending Claims</h2>
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>Lecturer</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Total (R)</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var claim in Model)
+{
+    <tr>
+        <td>@claim.Lecturer.Username</td>
+        <td>@claim.HoursWorked</td>
+        <td>@claim.HourlyRate</td>
+        <td>@claim.TotalAmount</td>
+        <td>@claim.Status</td>
+        <td>
+            <a asp-action="Approve" asp-route-id="@claim.ClaimId" class="btn btn-success btn-sm">Approve</a>
+                    <a asp-action="Reject" asp-route-id="@claim.ClaimId" class="btn btn-danger btn-sm">Reject</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

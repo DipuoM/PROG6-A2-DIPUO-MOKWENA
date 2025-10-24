@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.Web", "CMCS.Web\CMCS.Web.csproj", "{4DFE5E6D-860B-4F35-A1BB-2C0917643892}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.Tests", "..\CMCS.Tests\CMCS.Tests.csproj", "{6779B877-9482-4360-8BE6-1A4256972557}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4DFE5E6D-860B-4F35-A1BB-2C0917643892}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DFE5E6D-860B-4F35-A1BB-2C0917643892}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DFE5E6D-860B-4F35-A1BB-2C0917643892}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DFE5E6D-860B-4F35-A1BB-2C0917643892}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6779B877-9482-4360-8BE6-1A4256972557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6779B877-9482-4360-8BE6-1A4256972557}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6779B877-9482-4360-8BE6-1A4256972557}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6779B877-9482-4360-8BE6-1A4256972557}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D5F14C87-7369-43FC-9C05-A325B93183FF}
+	EndGlobalSection
+EndGlobal

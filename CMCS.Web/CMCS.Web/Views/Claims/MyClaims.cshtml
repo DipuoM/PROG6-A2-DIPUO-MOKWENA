@@ -1,0 +1,119 @@
+﻿@model IEnumerable<CMCS.Web.Models.Claim>
+
+@{
+    ViewData["Title"] = "My Claims";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Claims</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f6d365, #ff7e5f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.5);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffeb3b;
+            text-shadow: 2px 2px #000;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .claim-list {
+            text-align: left;
+        }
+
+        .claim {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Claims</h1>
+        <p>View all your submitted claims below, including their current status.</p>
+        <div class="claim-list">
+            <div class="claim">
+                <strong>Claim #001:</strong> Travel Expenses – <em>Approved</em>
+            </div>
+            <div class="claim">
+                <strong>Claim #002:</strong> Equipment Purchase – <em>Pending</em>
+            </div>
+            <div class="claim">
+                <strong>Claim #003:</strong> Other – <em>Rejected</em>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<h2>My Claims</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Hours Worked</th>
+            <th>Hourly Rate</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Documents</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.HoursWorked</td>
+                <td>@c.HourlyRate</td>
+                <td>@(c.HoursWorked * c.HourlyRate)</td>
+                <td>@c.Status</td>
+                <td>
+                    @if (c.Documents.Any())
+                    {
+                        <ul>
+                            @foreach (var d in c.Documents)
+                            {
+                                <li>@d.FileName</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No documents</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Submit" class="btn btn-success">Submit New Claim</a>
